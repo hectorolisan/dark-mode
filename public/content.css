@@ -1,0 +1,103 @@
+/* changes the background of icons, thin lines and gradient texts; must not reach their children */
+@property --dkm-self {
+  syntax: "*";
+  inherits: false;
+}
+
+/* prints with the original colors */
+@media screen {
+  html:is([data-dark-mode="on"], [data-dark-mode="loading"]) {
+    color-scheme: dark !important;
+    /* white becomes #121212, the canvas color of Chrome; dark and vivid colors stay */
+    --dkm-background-chroma: min(1, max(0.06, 0.3 - 1.7 * max(0, l - 0.6)) / max(0.001, hypot(a, b)));
+    --dkm-background: min(l, 0.18 + (1 - l) * 0.9) calc(a * var(--dkm-background-chroma))
+      calc(b * var(--dkm-background-chroma));
+    --dkm-text-chroma: min(1, 0.15 / max(0.001, hypot(a, b)));
+    --dkm-text: max(l, 0.93 - 0.35 * l) calc(a * var(--dkm-text-chroma)) calc(b * var(--dkm-text-chroma));
+    /* the lightest lines blend into the background, as they did */
+    --dkm-line: min(0.7, 0.18 + (1 - l) * 1.5) calc(a * var(--dkm-text-chroma)) calc(b * var(--dkm-text-chroma));
+    /* only the light ones, used as borders */
+    --dkm-shadow: min(l, 0.18 + (1 - l) * 1.5) a b;
+    --dkm-scheme: dark;
+    --dkm-blend: normal;
+    /* only the dark ones, and less the more vivid they are: a logo keeps its color */
+    --dkm-icon: max(l, min(0.93 - 0.35 * l - 1.2 * min(0.2, hypot(a, b)), (0.5 - l) * 100)) a b;
+  }
+
+  /* a black button would vanish on a dark page */
+  html[data-dark-mode="on"] :is(a, button, [role="button"], input) {
+    --dkm-background: max(min(l, 0.18 + (1 - l) * 0.9), min(0.32, (0.32 - l) * 10, (alpha - 0.9) * 10))
+      calc(a * var(--dkm-background-chroma)) calc(b * var(--dkm-background-chroma));
+  }
+
+  :where(html[data-dark-mode="on"]) {
+    color: #e8e8e8;
+    fill: #e8e8e8;
+  }
+
+  :where(html[data-dark-mode="on"] [bgcolor]) {
+    background-color: oklab(from attr(bgcolor type(<color>)) var(--dkm-background));
+  }
+
+  :where(html[data-dark-mode="on"] font[color]) {
+    color: oklab(from attr(color type(<color>)) var(--dkm-text));
+  }
+
+  :where(html[data-dark-mode="on"] body[text]) {
+    color: oklab(from attr(text type(<color>)) var(--dkm-text));
+  }
+
+  :where(
+    html[data-dark-mode="on"]
+      svg
+      [fill]:not([fill="none" i], [fill="currentcolor" i], [fill^="url"], [fill^="var"], mask *, clipPath *)
+  ) {
+    fill: oklab(from attr(fill type(<color>)) var(--dkm-icon));
+  }
+
+  :where(
+    html[data-dark-mode="on"]
+      :is(svg, svg *)[stroke]:not(
+        [stroke="none" i],
+        [stroke="currentcolor" i],
+        [stroke^="url"],
+        [stroke^="var"],
+        mask *
+      )
+  ) {
+    stroke: oklab(from attr(stroke type(<color>)) var(--dkm-icon));
+  }
+
+  html[data-dark-mode="on"] [data-dark-mode-original] {
+    --dkm-icon: l a b;
+  }
+
+  html[data-dark-mode="on"] :is([data-dark-mode-logo], [data-dark-mode-icon]) {
+    filter: invert(1) hue-rotate(180deg) !important;
+  }
+
+  html[data-dark-mode="on"] [data-dark-mode-on-photo] {
+    color: #1a1a1a !important;
+    -webkit-text-fill-color: #1a1a1a !important;
+  }
+
+  /* a light photo behind the whole page: difference with white is its negative */
+  html[data-dark-mode="on"][data-dark-mode-negative],
+  html[data-dark-mode="on"] [data-dark-mode-negative] {
+    background-color: #ededed !important;
+    background-blend-mode: difference !important;
+  }
+
+  /* dark and empty until the colors are ready: no white flash */
+  html[data-dark-mode="loading"] {
+    background: #121212 !important;
+  }
+
+  html[data-dark-mode="loading"] body {
+    opacity: 0 !important;
+  }
+}
+
+html[data-dark-mode-still] :is(*, ::before, ::after) {
+  transition: none !important;
+}

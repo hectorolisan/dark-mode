@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Dark Mode",
+  "version": "1.0.0",
+  "description": "Modo oscuro para cualquier web: fondos oscuros y texto fácil de leer, sin tocar fotos ni vídeos.",
+  "homepage_url": "https://github.com/hectorolisan/dark-mode",
+  "minimum_chrome_version": "140",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Modo oscuro"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["shadow.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; connect-src http: https:; style-src 'self'; font-src 'self'; img-src 'self'"
+  }
+}
