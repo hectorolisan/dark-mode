@@ -100,10 +100,6 @@ Tests live next to each file as `*.test.ts`.
 
 > You can also use `npm` or `bun` if you prefer.
 
-## Releasing
-
-Bump `version` in `public/manifest.json`, commit, then push the matching tag (`v1.2.3`). The release workflow fails if they differ.
-
 ---
 
 Developed by Héctor Olivares Sánchez.
