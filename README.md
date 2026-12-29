@@ -104,10 +104,6 @@ Tests live next to each file as `*.test.ts`.
 
 Bump `version` in `public/manifest.json`, commit, then push the matching tag (`v1.2.3`). The release workflow fails if they differ.
 
-## License
-
-[MIT](./LICENSE)
-
 ---
 
 Developed by Héctor Olivares Sánchez.
